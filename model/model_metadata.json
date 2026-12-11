@@ -1,0 +1,417 @@
+{
+    "accuracy": 0.7498559077809799,
+    "precision": 0.46828358208955223,
+    "recall": 0.6275,
+    "f1_score": 0.5363247863247863,
+    "stats": {
+        "total_samples": 8675,
+        "introverts": 6676,
+        "extroverts": 1999
+    },
+    "top_features": {
+        "introvert": [
+            {
+                "word": "ni",
+                "coefficient": -2.82736611205237
+            },
+            {
+                "word": "games",
+                "coefficient": -2.1785518330273743
+            },
+            {
+                "word": "feeling",
+                "coefficient": -1.8619575004607865
+            },
+            {
+                "word": "feel",
+                "coefficient": -1.8545693729360944
+            },
+            {
+                "word": "death",
+                "coefficient": -1.7550386179424997
+            },
+            {
+                "word": "nature",
+                "coefficient": -1.7272559517436887
+            },
+            {
+                "word": "family",
+                "coefficient": -1.709312065301497
+            },
+            {
+                "word": "anime",
+                "coefficient": -1.5826904304822729
+            },
+            {
+                "word": "world",
+                "coefficient": -1.5760024407205957
+            },
+            {
+                "word": "small",
+                "coefficient": -1.5754829909938446
+            },
+            {
+                "word": "mind",
+                "coefficient": -1.5575299162289151
+            },
+            {
+                "word": "home",
+                "coefficient": -1.5411242053916512
+            },
+            {
+                "word": "hate",
+                "coefficient": -1.5366978970096286
+            },
+            {
+                "word": "years",
+                "coefficient": -1.4747934591825185
+            },
+            {
+                "word": "cats",
+                "coefficient": -1.4630359368706192
+            },
+            {
+                "word": "dream",
+                "coefficient": -1.4565377985317522
+            },
+            {
+                "word": "water",
+                "coefficient": -1.444187848785695
+            },
+            {
+                "word": "4w5",
+                "coefficient": -1.4232068857065565
+            },
+            {
+                "word": "don know",
+                "coefficient": -1.4155465613003935
+            },
+            {
+                "word": "human",
+                "coefficient": -1.3879563783621844
+            },
+            {
+                "word": "try",
+                "coefficient": -1.3771853758077732
+            },
+            {
+                "word": "drawing",
+                "coefficient": -1.3381424872964118
+            },
+            {
+                "word": "quiet",
+                "coefficient": -1.3377944702137639
+            },
+            {
+                "word": "earth",
+                "coefficient": -1.3224171905451692
+            },
+            {
+                "word": "afraid",
+                "coefficient": -1.3069087909595383
+            },
+            {
+                "word": "listening",
+                "coefficient": -1.302506622651059
+            },
+            {
+                "word": "gender",
+                "coefficient": -1.302047637829577
+            },
+            {
+                "word": "relate",
+                "coefficient": -1.2776728239236834
+            },
+            {
+                "word": "inferior",
+                "coefficient": -1.2741566198702745
+            },
+            {
+                "word": "difficult",
+                "coefficient": -1.2676496825508539
+            },
+            {
+                "word": "album",
+                "coefficient": -1.2666035911774403
+            },
+            {
+                "word": "music",
+                "coefficient": -1.260174531913717
+            },
+            {
+                "word": "ve",
+                "coefficient": -1.2512819438477614
+            },
+            {
+                "word": "touch",
+                "coefficient": -1.242828971807741
+            },
+            {
+                "word": "24",
+                "coefficient": -1.2398218008376747
+            },
+            {
+                "word": "mentioned",
+                "coefficient": -1.2259357412332288
+            },
+            {
+                "word": "dislike",
+                "coefficient": -1.2222305107765035
+            },
+            {
+                "word": "maybe",
+                "coefficient": -1.2115442711737445
+            },
+            {
+                "word": "mother",
+                "coefficient": -1.20753398977474
+            },
+            {
+                "word": "books",
+                "coefficient": -1.1903513512607835
+            },
+            {
+                "word": "eat",
+                "coefficient": -1.1875164719322182
+            },
+            {
+                "word": "old",
+                "coefficient": -1.1810502630622841
+            },
+            {
+                "word": "lyrics",
+                "coefficient": -1.1746441896031807
+            },
+            {
+                "word": "don",
+                "coefficient": -1.1745233889448026
+            },
+            {
+                "word": "government",
+                "coefficient": -1.1707499353765036
+            },
+            {
+                "word": "5w6",
+                "coefficient": -1.1608949166988798
+            },
+            {
+                "word": "online",
+                "coefficient": -1.1566524052650755
+            },
+            {
+                "word": "particularly",
+                "coefficient": -1.1399261009550432
+            },
+            {
+                "word": "computer",
+                "coefficient": -1.1109627421445383
+            },
+            {
+                "word": "dog",
+                "coefficient": -1.1079781244371418
+            }
+        ],
+        "extrovert": [
+            {
+                "word": "ne",
+                "coefficient": 4.709161024406823
+            },
+            {
+                "word": "fun",
+                "coefficient": 2.8767169486548956
+            },
+            {
+                "word": "7w8",
+                "coefficient": 2.773416484696565
+            },
+            {
+                "word": "friends",
+                "coefficient": 2.6080703825727287
+            },
+            {
+                "word": "7w6",
+                "coefficient": 2.456102742530019
+            },
+            {
+                "word": "bored",
+                "coefficient": 2.380039673345678
+            },
+            {
+                "word": "debate",
+                "coefficient": 2.11438634369665
+            },
+            {
+                "word": "8w7",
+                "coefficient": 2.0882321106031765
+            },
+            {
+                "word": "guys",
+                "coefficient": 2.0623637226766323
+            },
+            {
+                "word": "business",
+                "coefficient": 1.9694793550666487
+            },
+            {
+                "word": "awesome",
+                "coefficient": 1.9378395430088318
+            },
+            {
+                "word": "adhd",
+                "coefficient": 1.9225464129143137
+            },
+            {
+                "word": "3w2",
+                "coefficient": 1.8411960216080447
+            },
+            {
+                "word": "crazy",
+                "coefficient": 1.7985613429043361
+            },
+            {
+                "word": "love",
+                "coefficient": 1.7004164112293463
+            },
+            {
+                "word": "term",
+                "coefficient": 1.6873280998081035
+            },
+            {
+                "word": "nts",
+                "coefficient": 1.684848729738455
+            },
+            {
+                "word": "super",
+                "coefficient": 1.6749942491110221
+            },
+            {
+                "word": "let",
+                "coefficient": 1.6498611577073108
+            },
+            {
+                "word": "wanna",
+                "coefficient": 1.6289999762046212
+            },
+            {
+                "word": "xd",
+                "coefficient": 1.6102917504364351
+            },
+            {
+                "word": "dated",
+                "coefficient": 1.5916835074958349
+            },
+            {
+                "word": "challenge",
+                "coefficient": 1.5890050230142851
+            },
+            {
+                "word": "haha",
+                "coefficient": 1.5612236528930348
+            },
+            {
+                "word": "fucking",
+                "coefficient": 1.5590994189181275
+            },
+            {
+                "word": "3w4",
+                "coefficient": 1.5453072446086351
+            },
+            {
+                "word": "charming",
+                "coefficient": 1.5292691271644288
+            },
+            {
+                "word": "questions",
+                "coefficient": 1.490762900481613
+            },
+            {
+                "word": "lol",
+                "coefficient": 1.490721450514564
+            },
+            {
+                "word": "ideas",
+                "coefficient": 1.464745024682112
+            },
+            {
+                "word": "guy",
+                "coefficient": 1.4555165407779795
+            },
+            {
+                "word": "hey",
+                "coefficient": 1.4552374951893756
+            },
+            {
+                "word": "yo",
+                "coefficient": 1.4546684318047944
+            },
+            {
+                "word": "developed",
+                "coefficient": 1.4247114100879916
+            },
+            {
+                "word": "enxp",
+                "coefficient": 1.4182662465668208
+            },
+            {
+                "word": "ego",
+                "coefficient": 1.4117562206734826
+            },
+            {
+                "word": "tell",
+                "coefficient": 1.4047175432573689
+            },
+            {
+                "word": "nt",
+                "coefficient": 1.3959069551894525
+            },
+            {
+                "word": "best friends",
+                "coefficient": 1.3926244135836543
+            },
+            {
+                "word": "mad",
+                "coefficient": 1.367081587765988
+            },
+            {
+                "word": "willing",
+                "coefficient": 1.3462008370176615
+            },
+            {
+                "word": "boring",
+                "coefficient": 1.337820610703661
+            },
+            {
+                "word": "anonymous",
+                "coefficient": 1.3339761100076315
+            },
+            {
+                "word": "working",
+                "coefficient": 1.3295919899478894
+            },
+            {
+                "word": "attention",
+                "coefficient": 1.3222325136795785
+            },
+            {
+                "word": "sx",
+                "coefficient": 1.3197597778879908
+            },
+            {
+                "word": "9w8",
+                "coefficient": 1.3188723606239132
+            },
+            {
+                "word": "extrovert",
+                "coefficient": 1.309847318921941
+            },
+            {
+                "word": "shit",
+                "coefficient": 1.3090701022744462
+            },
+            {
+                "word": "spot",
+                "coefficient": 1.2904176321781449
+            }
+        ]
+    }
+}

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personality Predictor | Introvert vs Extrovert</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-brain-circuit logo-icon"></i>
+                <div class="logo-text">
+                    <h1>AuraCheck</h1>
+                    <span>AI Personality Analyzer</span>
+                </div>
+            </div>
+            <nav class="tabs">
+                <button class="tab-btn active" id="tab-analyzer">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Text Analyzer
+                </button>
+                <button class="tab-btn" id="tab-insights">
+                    <i class="fa-solid fa-chart-line"></i> Model Insights
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="content-area">
+            
+            <!-- Tab 1: Text Analyzer -->
+            <section id="section-analyzer" class="tab-content active">
+                <div class="analyzer-grid">
+                    
+                    <!-- Left: Workspace -->
+                    <div class="workspace-card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-pen-nib"></i> Analysis Workspace</h2>
+                            <div class="mode-badges" id="workspace-mode">
+                                <span class="badge active" id="badge-write">Edit Mode</span>
+                                <span class="badge" id="badge-result">Interactive Results</span>
+                            </div>
+                        </div>
+                        
+                        <div class="input-container">
+                            <!-- Textarea Mode -->
+                            <textarea id="text-input" placeholder="Type or paste a journal entry, a blog post, social media thoughts, or chat logs here... (minimum 10 words recommended for accuracy)"></textarea>
+                            
+                            <!-- Highlight Output Mode -->
+                            <div id="highlight-output" class="hidden"></div>
+                        </div>
+
+                        <div class="sample-actions">
+                            <span class="sample-label">Load Sample Text:</span>
+                            <div class="sample-buttons">
+                                <button class="btn-sample" id="btn-sample-introvert">
+                                    <i class="fa-solid fa-book-open text-introvert-color"></i> Reflective Journal (Introvert)
+                                </button>
+                                <button class="btn-sample" id="btn-sample-extrovert">
+                                    <i class="fa-solid fa-users text-extrovert-color"></i> Social Event (Extrovert)
+                                </button>
+                                <button class="btn-sample" id="btn-sample-balanced">
+                                    <i class="fa-solid fa-scale-balanced"></i> Balanced Mix
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="workspace-footer">
+                            <button id="btn-analyze" class="btn-primary">
+                                <i class="fa-solid fa-atom animate-spin-hover"></i> Analyze Text Pattern
+                            </button>
+                            <button id="btn-edit" class="btn-secondary hidden">
+                                <i class="fa-solid fa-pen"></i> Edit Text
+                            </button>
+                            <button id="btn-clear" class="btn-secondary">
+                                <i class="fa-solid fa-trash-can"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Prediction Results Dashboard -->
+                    <div class="results-card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-square-poll-vertical"></i> Analysis Dashboard</h2>
+                        </div>
+                        
+                        <div id="results-placeholder" class="results-placeholder">
+                            <i class="fa-solid fa-brain placeholder-icon"></i>
+                            <h3>Awaiting Analysis</h3>
+                            <p>Write your thoughts in the workspace and run the analyzer to predict the personality profile.</p>
+                        </div>
+
+                        <div id="results-display" class="results-display hidden">
+                            <!-- Predict Type Banner -->
+                            <div class="prediction-header" id="prediction-banner">
+                                <div class="prediction-icon-wrap" id="pred-icon-container">
+                                    <!-- Icon injected here -->
+                                </div>
+                                <div class="prediction-title-wrap">
+                                    <span class="pred-label">PREDICTED PERSONALITY</span>
+                                    <h3 id="predicted-type">Introvert</h3>
+                                </div>
+                            </div>
+
+                            <!-- Meter/Gauge -->
+                            <div class="gauge-container">
+                                <div class="gauge-labels">
+                                    <span class="label-introvert"><i class="fa-solid fa-circle-dot text-introvert-color"></i> Introvert (<span id="pct-introvert">0</span>%)</span>
+                                    <span class="label-extrovert"><i class="fa-solid fa-circle-dot text-extrovert-color"></i> Extrovert (<span id="pct-extrovert">0</span>%)</span>
+                                </div>
+                                <div class="gauge-track">
+                                    <div id="gauge-fill" class="gauge-fill"></div>
+                                </div>
+                            </div>
+
+                            <!-- Highlights Legend -->
+                            <div class="highlights-legend-card">
+                                <h4>Interactive Text Markup</h4>
+                                <p class="legend-desc">In the workspace, words are highlighted based on the machine learning model's coefficients. Hover over them to see their weights.</p>
+                                <div class="legend-items">
+                                    <span class="legend-item bg-introvert-light border-introvert"><i class="fa-solid fa-arrow-down-short-wide text-introvert-color"></i> Introvert Indicators</span>
+                                    <span class="legend-item bg-extrovert-light border-extrovert"><i class="fa-solid fa-arrow-up-wide-short text-extrovert-color"></i> Extrovert Indicators</span>
+                                </div>
+                            </div>
+
+                            <!-- Linguistic Metrics -->
+                            <div class="metrics-grid">
+                                <div class="metric-box">
+                                    <span class="metric-title">Complexity</span>
+                                    <span class="metric-value" id="metric-complexity">0%</span>
+                                    <span class="metric-subtitle">Large words (>6 chars)</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="metric-title">Sentence Length</span>
+                                    <span class="metric-value" id="metric-avg-len">0.0</span>
+                                    <span class="metric-subtitle">Avg words per sentence</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="metric-title">Expressiveness</span>
+                                    <span class="metric-value" id="metric-exclamation">0</span>
+                                    <span class="metric-subtitle">Exclamation points used</span>
+                                </div>
+                            </div>
+
+                            <!-- Trait Description -->
+                            <div class="profile-card">
+                                <h4><i class="fa-solid fa-clipboard-question"></i> Personality Profile Breakdown</h4>
+                                <p id="personality-desc">Detailed psychological profile description based on predictions...</p>
+                                <div class="profile-tips">
+                                    <h5>Communication Recommendations:</h5>
+                                    <ul id="personality-tips">
+                                        <!-- Injected items -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Model Insights -->
+            <section id="section-insights" class="tab-content">
+                <div class="insights-grid">
+                    <!-- Left: Model Metrics -->
+                    <div class="insights-card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-microchip"></i> Model Training & Evaluation</h2>
+                        </div>
+                        <div class="insights-body">
+                            <p class="section-intro">This model is trained using a <strong>TF-IDF Vectorizer</strong> and a <strong>Logistic Regression</strong> classifier on the classic Kaggle Myers-Briggs Type Indicator (MBTI) dataset containing <strong>8,675 samples</strong>.</p>
+                            
+                            <div class="metrics-dashboard">
+                                <div class="stat-circle">
+                                    <svg viewBox="0 0 36 36" class="circular-chart indigo">
+                                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path id="chart-accuracy-fill" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <text x="18" y="20.35" class="percentage" id="metric-chart-accuracy">0%</text>
+                                    </svg>
+                                    <span class="chart-label">Validation Accuracy</span>
+                                </div>
+
+                                <div class="stats-table">
+                                    <div class="table-row">
+                                        <span class="row-label"><i class="fa-solid fa-bullseye"></i> Precision</span>
+                                        <span class="row-value" id="insight-precision">0.00%</span>
+                                    </div>
+                                    <div class="table-row">
+                                        <span class="row-label"><i class="fa-solid fa-arrows-to-eye"></i> Recall</span>
+                                        <span class="row-value" id="insight-recall">0.00%</span>
+                                    </div>
+                                    <div class="table-row">
+                                        <span class="row-label"><i class="fa-solid fa-code-merge"></i> F1-Score</span>
+                                        <span class="row-value" id="insight-f1">0.00%</span>
+                                    </div>
+                                    <div class="table-row">
+                                        <span class="row-label"><i class="fa-solid fa-database"></i> Training Dataset Size</span>
+                                        <span class="row-value" id="insight-dataset-size">0 samples</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="retrain-container">
+                                <h3>Need to Update the Model?</h3>
+                                <p>Re-run the training pipeline script (`train.py`) directly from the browser. This will re-partition the dataset, clean the data, retrain the classifier, and reload the weights into the running server.</p>
+                                <button id="btn-retrain" class="btn-primary">
+                                    <i class="fa-solid fa-arrows-rotate"></i> Retrain Model Now
+                                </button>
+                                <div id="retrain-status" class="retrain-status hidden">
+                                    <i class="fa-solid fa-spinner fa-spin"></i> <span>Training model in background, please wait...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Key Vocabulary Coefficients -->
+                    <div class="insights-card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-spell-check"></i> ML Model Coefficients</h2>
+                        </div>
+                        <div class="insights-body">
+                            <p class="section-intro">Here are the strongest lexical signals learned by the machine learning model. Positive weights indicate extroverted communication style, while negative weights indicate introverted style.</p>
+                            
+                            <div class="coefficients-columns">
+                                <div class="coef-col">
+                                    <h3 class="introvert-header"><i class="fa-solid fa-arrow-down-short-wide text-introvert-color"></i> Introvert Top Signals</h3>
+                                    <ul class="coef-list" id="coef-list-introvert">
+                                        <!-- Injected dynamically -->
+                                    </ul>
+                                </div>
+                                <div class="coef-col">
+                                    <h3 class="extrovert-header"><i class="fa-solid fa-arrow-up-wide-short text-extrovert-color"></i> Extrovert Top Signals</h3>
+                                    <ul class="coef-list" id="coef-list-extrovert">
+                                        <!-- Injected dynamically -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <footer>
+            <p>AuraCheck Classifier Powered by Scikit-Learn TF-IDF & Logistic Regression. Strictly local analysis for 100% privacy.</p>
+        </footer>
+    </div>
+
+    <!-- Script module load for Vite -->
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
